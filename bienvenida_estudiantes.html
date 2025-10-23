@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bienvenida - OTEC ABC CEC SPA | eduxabc.com</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 60px 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: pulse 15s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .logo {
+            font-size: 48px;
+            margin-bottom: 20px;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .header .subtitle {
+            font-size: 1.3em;
+            opacity: 0.95;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header .organization {
+            font-size: 1.1em;
+            opacity: 0.9;
+            font-weight: 600;
+            margin-top: 15px;
+            padding: 10px 20px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 30px;
+            display: inline-block;
+            position: relative;
+            z-index: 1;
+        }
+
+        .content {
+            padding: 50px 40px;
+        }
+
+        .welcome-message {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 40px;
+            border-radius: 15px;
+            margin-bottom: 40px;
+            border-left: 5px solid #667eea;
+        }
+
+        .welcome-message h2 {
+            color: #667eea;
+            font-size: 2em;
+            margin-bottom: 20px;
+        }
+
+        .welcome-message p {
+            font-size: 1.1em;
+            line-height: 1.8;
+            color: #555;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin: 40px 0;
+        }
+
+        .info-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            border-top: 4px solid #667eea;
+        }
+
+        .info-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+
+        .info-card .icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .info-card h3 {
+            color: #667eea;
+            font-size: 1.4em;
+            margin-bottom: 15px;
+        }
+
+        .info-card p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .steps-section {
+            background: #f8f9fa;
+            padding: 40px;
+            border-radius: 15px;
+            margin: 40px 0;
+        }
+
+        .steps-section h2 {
+            color: #333;
+            font-size: 2em;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .step {
+            background: white;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 12px;
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .step:hover {
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+            transform: translateX(10px);
+        }
+
+        .step-number {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5em;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .step-content h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+
+        .step-content p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 40px 0;
+        }
+
+        .feature {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .feature:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        .feature .emoji {
+            font-size: 3em;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .feature h4 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+
+        .feature p {
+            color: #666;
+            font-size: 0.95em;
+        }
+
+        .cta-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 50px 40px;
+            border-radius: 15px;
+            text-align: center;
+            margin: 40px 0;
+        }
+
+        .cta-section h2 {
+            font-size: 2.2em;
+            margin-bottom: 20px;
+        }
+
+        .cta-section p {
+            font-size: 1.2em;
+            margin-bottom: 30px;
+            opacity: 0.95;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: white;
+            color: #667eea;
+            padding: 18px 50px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.2em;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            background: #f8f9fa;
+        }
+
+        .support-section {
+            background: #f8f9fa;
+            padding: 40px;
+            border-radius: 15px;
+            margin: 40px 0;
+        }
+
+        .support-section h2 {
+            color: #333;
+            font-size: 1.8em;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .support-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .support-item {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        .support-item .icon {
+            font-size: 2.5em;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .support-item h4 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+
+        .support-item p {
+            color: #666;
+            font-size: 0.9em;
+            word-break: break-word;
+        }
+
+        .footer {
+            background: #2c3e50;
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .footer p {
+            margin-bottom: 10px;
+            opacity: 0.9;
+        }
+
+        .footer .links {
+            margin-top: 20px;
+        }
+
+        .footer a {
+            color: #667eea;
+            text-decoration: none;
+            margin: 0 15px;
+            transition: color 0.3s ease;
+        }
+
+        .footer a:hover {
+            color: #764ba2;
+            text-decoration: underline;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: 600;
+            margin: 5px;
+        }
+
+        .highlight-box {
+            background: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 25px;
+            border-radius: 10px;
+            margin: 30px 0;
+        }
+
+        .highlight-box h3 {
+            color: #856404;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+
+        .highlight-box p {
+            color: #856404;
+            line-height: 1.6;
+        }
+
+        .highlight-box ul {
+            margin-top: 15px;
+            margin-left: 20px;
+            color: #856404;
+        }
+
+        .highlight-box li {
+            margin-bottom: 8px;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+
+            .header .subtitle {
+                font-size: 1em;
+            }
+
+            .content {
+                padding: 30px 20px;
+            }
+
+            .info-grid,
+            .features,
+            .support-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .step {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .step:hover {
+                transform: translateX(0);
+                transform: translateY(-5px);
+            }
+        }
+
+        .animation-fade-in {
+            animation: fadeIn 1s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="logo">🎓</div>
+            <h1>¡Bienvenido a tu Futuro Profesional!</h1>
+            <div class="subtitle">Plataforma de Capacitación Digital</div>
+            <div class="organization">OTEC ABC CEC SPA</div>
+            <div style="margin-top: 20px; position: relative; z-index: 1;">
+                <span class="badge">Moodle 5.1</span>
+                <span class="badge">eduxabc.com</span>
+                <span class="badge">Octubre 2025</span>
+            </div>
+        </div>
+
+        <!-- Content -->
+        <div class="content animation-fade-in">
+            <!-- Welcome Message -->
+            <div class="welcome-message">
+                <h2>¡Nos alegra tenerte aquí! 🎉</h2>
+                <p>
+                    Estimado/a estudiante, es un honor para el <strong>Organismo Técnico de Capacitación OTEC ABC CEC SPA</strong> darte la bienvenida a nuestra plataforma virtual de aprendizaje. Estás a punto de iniciar una experiencia educativa transformadora que potenciará tus competencias profesionales y abrirá nuevas oportunidades en tu carrera.
+                </p>
+                <p style="margin-top: 15px;">
+                    Hemos diseñado esta plataforma con la última tecnología <strong>Moodle 5.1</strong>, enfocada en brindarte una experiencia de usuario excepcional, intuitiva y accesible desde cualquier dispositivo. Cada elemento ha sido pensado para facilitar tu aprendizaje y maximizar tu éxito.
+                </p>
+            </div>
+
+            <!-- Info Cards -->
+            <div class="info-grid">
+                <div class="info-card">
+                    <span class="icon">🎯</span>
+                    <h3>Nuestra Misión</h3>
+                    <p>Formar profesionales competentes y comprometidos, entregando capacitación de excelencia que responda a las demandas del mercado laboral actual.</p>
+                </div>
+
+                <div class="info-card">
+                    <span class="icon">🌟</span>
+                    <h3>Tu Compromiso</h3>
+                    <p>Tu dedicación, participación activa y constancia son fundamentales para aprovechar al máximo esta oportunidad de crecimiento profesional.</p>
+                </div>
+
+                <div class="info-card">
+                    <span class="icon">🤝</span>
+                    <h3>Acompañamiento</h3>
+                    <p>Cuentas con un equipo docente experto y soporte técnico disponible para guiarte en cada paso de tu proceso de aprendizaje.</p>
+                </div>
+            </div>
+
+            <!-- Highlight Box -->
+            <div class="highlight-box">
+                <h3>⚡ ¿Por qué elegirnos?</h3>
+                <p>OTEC ABC CEC SPA se distingue por:</p>
+                <ul>
+                    <li><strong>Certificación reconocida</strong> por SENCE y empleadores</li>
+                    <li><strong>Metodología práctica</strong> orientada al mundo laboral real</li>
+                    <li><strong>Flexibilidad horaria</strong> para conciliar estudio y trabajo</li>
+                    <li><strong>Tecnología de vanguardia</strong> con Moodle 5.1</li>
+                    <li><strong>Docentes con experiencia</strong> en sus áreas de especialización</li>
+                    <li><strong>Bolsa de empleo</strong> y vinculación con empresas</li>
+                </ul>
+            </div>
+
+            <!-- Steps Section -->
+            <div class="steps-section">
+                <h2>🚀 Primeros Pasos en la Plataforma</h2>
+                
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3>Accede a tu Cuenta</h3>
+                        <p>Ingresa a <strong>https://eduxabc.com/</strong> con las credenciales que recibiste por correo electrónico. Por seguridad, te recomendamos cambiar tu contraseña en el primer acceso.</p>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3>Completa tu Perfil</h3>
+                        <p>Actualiza tu información personal, agrega una foto de perfil y configura tus preferencias de notificaciones. Esto mejorará tu experiencia y facilitará la comunicación.</p>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3>Explora tus Cursos</h3>
+                        <p>Navega por los cursos en los que estás matriculado. Revisa el programa, los objetivos de aprendizaje y el calendario de actividades. Familiarízate con la estructura del curso.</p>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h3>Descarga el Manual</h3>
+                        <p>Encontrarás un manual completo del estudiante en la sección de recursos. Descárgalo y consúltalo cuando necesites ayuda con alguna funcionalidad de la plataforma.</p>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">5</div>
+                    <div class="step-content">
+                        <h3>Preséntate en el Foro</h3>
+                        <p>Participa en el foro de bienvenida para conocer a tus compañeros y al equipo docente. La interacción y el networking son parte esencial del aprendizaje.</p>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">6</div>
+                    <div class="step-content">
+                        <h3>¡Comienza a Aprender!</h3>
+                        <p>Inicia con los contenidos de la primera unidad. Revisa los materiales, participa en las actividades y no dudes en hacer preguntas. ¡Tu viaje de aprendizaje comienza ahora!</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Features Section -->
+            <h2 style="text-align: center; color: #333; font-size: 2em; margin: 50px 0 30px;">🌟 Características de tu Plataforma</h2>
+            <div class="features">
+                <div class="feature">
+                    <span class="emoji">📱</span>
+                    <h4>100% Responsive</h4>
+                    <p>Accede desde PC, tablet o smartphone. Aprende en cualquier momento y lugar.</p>
+                </div>
+
+                <div class="feature">
+                    <span class="emoji">🎨</span>
+                    <h4>Interfaz Intuitiva</h4>
+                    <p>Diseño moderno Moodle 5.1 con navegación simple y experiencia fluida.</p>
+                </div>
+
+                <div class="feature">
+                    <span class="emoji">📚</span>
+                    <h4>Recursos Multimedia</h4>
+                    <p>Videos, documentos, presentaciones, infografías y contenido interactivo.</p>
+                </div>
+
+                <div class="feature">
+                    <span class="emoji">✅</span>
+                    <h4>Evaluaciones Online</h4>
+                    <p>Cuestionarios con retroalimentación inmediata y seguimiento de progreso.</p>
+                </div>
+
+                <div class="feature">
+                    <span class="emoji">💬</span>
+                    <h4>Comunicación Directa</h4>
+                    <p>Mensajería, foros de discusión y chat en vivo con docentes y compañeros.</p>
+                </div>
+
+                <div class="feature">
+                    <span class="emoji">📊</span>
+                    <h4>Seguimiento Detallado</h4>
+                    <p>Visualiza tus calificaciones, progreso y estadísticas de aprendizaje.</p>
+                </div>
+
+                <div class="feature">
+                    <span class="emoji">🏆</span>
+                    <h4>Gamificación</h4>
+                    <p>Insignias, logros y reconocimientos por tu desempeño y participación.</p>
+                </div>
+
+                <div class="feature">
+                    <span class="emoji">♿</span>
+                    <h4>Accesibilidad</h4>
+                    <p>Cumple estándares WCAG 2.1 para usuarios con necesidades especiales.</p>
+                </div>
+
+                <div class="feature">
+                    <span class="emoji">🔒</span>
+                    <h4>Seguridad</h4>
+                    <p>Protección de datos, conexiones cifradas y privacidad garantizada.</p>
+                </div>
+
+                <div class="feature">
+                    <span class="emoji">☁️</span>
+                    <h4>Almacenamiento</h4>
+                    <p>Espacio personal para guardar tus trabajos y materiales de estudio.</p>
+                </div>
+
+                <div class="feature">
+                    <span class="emoji">📅</span>
+                    <h4>Calendario Integrado</h4>
+                    <p>Organiza tus entregas, exámenes y eventos académicos en un solo lugar.</p>
+                </div>
+
+                <div class="feature">
+                    <span class="emoji">🌐</span>
+                    <h4>Disponibilidad 24/7</h4>
+                    <p>La plataforma está disponible las 24 horas, todos los días del año.</p>
+                </div>
+            </div>
+
+            <!-- CTA Section -->
+            <div class="cta-section">
+                <h2>¿Listo para Comenzar?</h2>
+                <p>Tu futuro profesional comienza con un solo clic. Ingresa ahora y descubre todo lo que hemos preparado para ti.</p>
+                <a href="https://eduxabc.com/" class="cta-button">Acceder a la Plataforma →</a>
+            </div>
+
+            <!-- Support Section -->
+            <div class="support-section">
+                <h2>📞 Estamos para Ayudarte</h2>
+                <div class="support-grid">
+                    <div class="support-item">
+                        <span class="icon">📧</span>
+                        <h4>Soporte Técnico</h4>
+                        <p>soporte@eduxabc.com</p>
+                        <p style="margin-top: 10px; font-weight: 600;">Lun-Vie: 8:00-18:00</p>
+                    </div>
+
+                    <div class="support-item">
+                        <span class="icon">📚</span>
+                        <h4>Coordinación Académica</h4>
+                        <p>academico@eduxabc.com</p>
+                        <p style="margin-top: 10px; font-weight: 600;">Lun-Vie: 9:00-17:00</p>
+                    </div>
+
+                    <div class="support-item">
+                        <span class="icon">💬</span>
+                        <h4>Chat en Línea</h4>
+                        <p>Disponible en plataforma</p>
+                        <p style="margin-top: 10px; font-weight: 600;">Lun-Vie: 8:00-20:00</p>
+                    </div>
+
+                    <div class="support-item">
+                        <span class="icon">📱</span>
+                        <h4>WhatsApp</h4>
+                        <p>[Número de contacto]</p>
+                        <p style="margin-top: 10px; font-weight: 600;">Respuesta en 24hrs</p>
+                    </div>
+
+                    <div class="support-item">
+                        <span class="icon">📖</span>
+                        <h4>Centro de Ayuda</h4>
+                        <p>Tutoriales y guías</p>
+                        <p style="margin-top: 10px; font-weight: 600;">Acceso permanente</p>
+                    </div>
+
+                    <div class="support-item">
+                        <span class="icon">🎥</span>
+                        <h4>Videos Tutoriales</h4>
+                        <p>Canal YouTube</p>
+                        <p style="margin-top: 10px; font-weight: 600;">Contenido actualizado</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Final Message -->
+            <div style="background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%); padding: 40px; border-radius: 15px; text-align: center; margin-top: 40px;">
+                <h2 style="color: #667eea; font-size: 2em; margin-bottom: 20px;">💪 Tu Éxito es Nuestro Compromiso</h2>
+                <p style="font-size: 1.2em; color: #555; line-height: 1.8; max-width: 800px; margin: 0 auto;">
+                    En <strong>OTEC ABC CEC SPA</strong> creemos en tu potencial y estamos comprometidos con tu desarrollo profesional. Cada curso, cada actividad y cada recurso ha sido diseñado pensando en tu éxito. No estás solo en este camino: cuentas con el respaldo de profesionales dedicados que te acompañarán en cada etapa.
+                </p>
+                <p style="font-size: 1.1em; color: #555; margin-top: 20px; font-style: italic;">
+                    "La educación es el pasaporte hacia el futuro, porque el mañana pertenece a quienes se preparan para él hoy." - Malcolm X
+                </p>
+                <div style="margin-top: 30px;">
+                    <span style="font-size: 3em;">🎓✨🚀</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p><strong>OTEC ABC CEC SPA</strong></p>
+            <p>Organismo Técnico de Capacitación</p>
+            <p style="margin-top: 20px;">📍 Santiago, Chile | 🌐 eduxabc.com</p>
+            <p>📧 contacto@otecabccec.cl | ☎️ [Teléfono de contacto]</p>
+            
+            <div class="links">
+                <a href="https://eduxabc.com/">Plataforma Virtual</a>
+                <a href="#">Política de Privacidad</a>
+                <a href="#">Términos y Condiciones</a>
+                <a href="#">Reglamento Académico</a>
+            </div>
+            
+            <p style="margin-top: 30px; font-size: 0.9em; opacity: 0.8;">
+                © 2025 OTEC ABC CEC SPA - Todos los derechos reservados
+            </p>
+            <p style="font-size: 0.85em; opacity: 0.7;">
+                Powered by Moodle 5.1 | Octubre 2025
+            </p>
+        </div>
+    </div>
+</body>
+</html>
